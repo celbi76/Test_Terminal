@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kernwissen Anästhesie</title>
+<meta name="claude:search" content="Lernsystem für Anästhesiologie auf Deutsch mit 30 Lernkarten entlang des Patientenwegs, sechs Krisenkarten, einer Medikamententabelle und einem Quiz mit Wiederholung in Abständen. Du liest eine Karte, beantwortest eine Frage und wiederholst fällige Karten. Die Seite sieht aus wie ein Narkoseprotokoll auf Papier, im dunklen Modus wie ein Patientenmonitor. Auch bekannt als Karteikarten, Kompendium oder Spickzettel für Anästhesie.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400..800&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<header class="kopf">
+  <div class="huelle">
+    <div class="kopf-zeile">
+      <a class="marke-wort" href="#start">Kernwissen <span>Anästhesie</span></a>
+      <button class="thema-knopf" type="button" id="thema-knopf" data-akt="thema">Dunkel</button>
+    </div>
+    <nav class="nav" aria-label="Hauptnavigation">
+      <ul>
+        <li><a href="#start" data-nav="start">Start</a></li>
+        <li><a href="#karten" data-nav="karten">Karten</a></li>
+        <li><a href="#training" data-nav="training">Training</a></li>
+        <li><a href="#krisen" data-nav="krisen">Krisen</a></li>
+        <li><a href="#medikamente" data-nav="medikamente">Medikamente</a></li>
+        <li><a href="#quellen" data-nav="quellen">Quellen</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="ansicht" class="huelle" tabindex="-1">
+  <noscript><p style="padding:2rem 0">Diese Seite braucht JavaScript. Die Fachinhalte stehen in der Datei inhalte.js.</p></noscript>
+</main>
+
+<footer class="fuss">
+  <div class="huelle">
+    <p id="fuss-text"></p>
+    <p><button type="button" id="reset-knopf" data-akt="reset">Lernstand in diesem Browser löschen</button></p>
+  </div>
+</footer>
+
+<script src="inhalte.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
