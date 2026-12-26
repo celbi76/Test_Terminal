@@ -225,7 +225,7 @@ h1, h2, h3 { text-wrap: balance; }
 .zahlen b { font-family: var(--f-zahl); font-weight: 700; font-size: var(--s2); font-variant-numeric: tabular-nums; background: var(--marke); color: var(--marke-tinte); padding: 0 0.3rem; align-self: flex-start; line-height: 1.35; }
 .zahlen span { font-size: var(--s0); color: var(--tinte-2); }
 .feld.falle > h2 { color: var(--warn); }
-.feld.falle > div { border-left: 4px solid var(--warn); padding-left: 0.9rem; }
+.feld.falle > div { font-weight: 600; }
 .quellen-kurz { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; font-size: var(--s0); }
 .pruef { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 0.6rem; font-size: var(--s0); color: var(--tinte-2); margin-top: 0.7rem; }
 .pruef .chip::before { content: ""; display: inline-block; width: 0.6em; height: 0.6em; border: 1.5px solid currentColor; margin-right: 0.4em; }
