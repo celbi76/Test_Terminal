@@ -63,6 +63,9 @@
   function istFaellig(id) { var e = eintrag(id); return !!e && e.f <= heute(); }
   function faelligeIds() { return alle.filter(function (k) { return istFaellig(k.id); }).map(function (k) { return k.id; }); }
   function kartenVon(modulId) { return I.karten.filter(function (k) { return k.modul === modulId; }); }
+  function moduleVon(teilId) { return I.module.filter(function (m) { return m.teil === teilId; }); }
+  function kartenVonTeil(teilId) { return I.karten.filter(function (k) { return modulNachId[k.modul].teil === teilId; }); }
+  function modulName(m) { return (m.teil === "grund" ? "Etappe " : "Modul ") + m.nr; }
   function naechsteNeue() { for (var i = 0; i < I.karten.length; i++) { if (!eintrag(I.karten[i].id)) return I.karten[i]; } return null; }
 
   function bewerte(id, richtig) {
@@ -152,12 +155,12 @@
     out += '<div class="auftakt"><div class="stapel">' +
       '<p class="ueber">Lernsystem. Stand der Quellen: ' + datumLesbar(I.stand) + "</p>" +
       '<h1 class="titel" tabindex="-1">Eine Narkose in 30&nbsp;Karten</h1></div>' +
-      '<div class="stapel"><p class="lead">Du lernst entlang des Patientenwegs, von der Prämedikation bis zum Aufwachraum. Jede Karte: ein Kernsatz, die Schritte am Arbeitsplatz, Merkzahlen, eine Stolperfalle, die Quelle.</p>' +
+      '<div class="stapel"><p class="lead">Du lernst entlang des Patientenwegs, von der Prämedikation bis zum Aufwachraum. Jede Karte: ein Kernsatz, die Schritte am Arbeitsplatz, Merkzahlen, eine Stolperfalle, die Quelle. Danach warten zwei Vertiefungen: Pharmakologie und spezielle Anästhesie.</p>' +
       '<div class="aktionen">';
     if (neu) {
       out += '<a class="knopf" href="#' + routeVon(neu) + '">' + (gelernt ? "Nächste Karte" : "Erste Karte") + ": " + h(neu.titel) + "</a>";
     } else {
-      out += '<a class="knopf" href="#training">Alle 30 Karten bearbeitet. Zum Training</a>';
+      out += '<a class="knopf" href="#training">Alle ' + I.karten.length + ' Karten bearbeitet. Zum Training</a>';
     }
     if (faellig) out += '<a class="knopf zweit" href="#training"><span class="z">' + faellig + "</span> " + (faellig === 1 ? "Wiederholung fällig" : "Wiederholungen fällig") + "</a>";
     out += "</div></div></div>";
@@ -171,21 +174,26 @@
       "</figcaption></figure>";
     out += "</section>";
 
-    out += '<section class="stapel"><h2 class="abschnitt-titel">Sechs Etappen</h2><ol class="weg">';
-    I.module.forEach(function (m) {
-      var ks = kartenVon(m.id);
-      var n = ks.filter(function (k) { return eintrag(k.id); }).length;
-      out += '<li><a class="etappe" href="#modul-' + m.id + '"><span class="etappe-nr" aria-hidden="true">' + m.nr + "</span>" +
-        '<span class="etappe-titel">' + h(m.titel) + "</span>" +
-        '<span class="etappe-ziel">' + h(m.ziel) + "</span>" +
-        '<span class="stand"><span class="kaestchen" aria-hidden="true">' + ks.map(function (k, i) { return '<i class="' + (i < n ? "voll" : "") + '"></i>'; }).join("") + "</span>" +
-        n + " von " + ks.length + " Karten, Woche " + m.nr + "</span></a></li>";
-    });
-    out += "</ol></section>";
-
-    out += '<section class="stapel"><h2 class="abschnitt-titel">Der Rhythmus</h2>' +
+    var rhythmus = '<section class="stapel"><h2 class="abschnitt-titel">Der Rhythmus</h2>' +
       '<ul class="zahlenreihe"><li><b>5</b><span>Karten pro Woche</span></li><li><b>10</b><span>Minuten pro Tag</span></li><li><b>6</b><span>Wochen bis zur letzten Karte</span></li></ul>' +
-      '<p class="mass">Eine Karte lesen dauert drei Minuten. Die Frage am Ende legt die Karte in ein Fach. Richtig beantwortete Karten kommen nach 1, 3, 7, 14 und 30 Tagen wieder. Eine falsche Antwort legt die Karte zurück in Fach 1.</p></section>';
+      '<p class="mass">Eine Karte lesen dauert drei Minuten. Die Frage am Ende legt die Karte in ein Fach. Richtig beantwortete Karten kommen nach 1, 3, 7, 14 und 30 Tagen wieder. Eine falsche Antwort legt die Karte zurück in Fach 1. Die Vertiefungen laufen im selben Takt: 2 Wochen Pharmakologie, 4 Wochen spezielle Anästhesie.</p></section>';
+    I.teile.forEach(function (t) {
+      var grund = t.id === "grund";
+      out += '<section class="stapel" id="start-' + t.id + '"><div class="stapel-eng"><h2 class="abschnitt-titel">' + (grund ? "Sechs Etappen" : h(t.titel)) + "</h2>" +
+        (grund ? "" : '<p class="mass">' + h(t.text) + " " + kartenVonTeil(t.id).length + " Karten.</p>") + '</div><ol class="weg">';
+      moduleVon(t.id).forEach(function (m) {
+        var ks = kartenVon(m.id);
+        var n = ks.filter(function (k) { return eintrag(k.id); }).length;
+        out += '<li><a class="etappe" href="#modul-' + m.id + '"><span class="etappe-nr" aria-hidden="true">' + h(m.nr) + "</span>" +
+          '<span class="etappe-titel">' + h(m.titel) + "</span>" +
+          '<span class="etappe-ziel">' + h(m.ziel) + "</span>" +
+          '<span class="stand"><span class="kaestchen" aria-hidden="true">' + ks.map(function (k, i) { return '<i class="' + (i < n ? "voll" : "") + '"></i>'; }).join("") + "</span>" +
+          n + " von " + ks.length + " Karten" + (grund ? ", Woche " + h(m.nr) : "") + "</span></a></li>";
+      });
+      out += "</ol></section>";
+      if (grund) out += rhythmus;
+    });
+
 
     out += '<aside class="hinweis"><strong>Fachliche Freigabe ausstehend</strong>' +
       "<p>Diese Fassung ist ein Entwurf zur Prüfung durch eine Fachärztin oder einen Facharzt für Anästhesiologie. Von " + alle.length + " Karten sind " + pz.text + " am Originaltext geprüft, " + pz.abstract + " am Abstract. Bei " + pz.offen + " ist die Prüfung offen. Der Status steht auf jeder Karte.</p>" +
@@ -242,14 +250,23 @@
 
   /* ---------- Ansicht: Karten ---------- */
   function ansichtKarten() {
-    var out = '<header class="stapel"><p class="ueber">30 Karten in 6 Etappen</p><h1 class="titel-2" tabindex="-1">Karten</h1>' +
-      '<p class="lead">Die Reihenfolge folgt einer Narkose. Fang oben an oder spring zur Etappe, die du morgen brauchst.</p></header>';
+    var out = '<header class="stapel"><p class="ueber">' + I.karten.length + " Karten in " + I.teile.length + ' Teilen</p><h1 class="titel-2" tabindex="-1">Karten</h1>' +
+      '<p class="lead">Der Grundkurs folgt einer Narkose. Die Vertiefungen bauen darauf auf. Fang oben an oder spring zum Thema, das du morgen brauchst.</p>' +
+      '<nav class="sprung" aria-label="Teile">' + I.teile.map(function (t) {
+        return '<a href="#teil-' + t.id + '">' + h(t.titel) + " <span>" + kartenVonTeil(t.id).length + "</span></a>";
+      }).join("") + "</nav></header>";
+    var teilDavor = "";
     I.module.forEach(function (m) {
-      out += '<section class="modul" id="m-' + m.id + '"><div class="modul-kopf"><span class="etappe-nr" aria-hidden="true">' + m.nr + "</span>" +
-        '<div class="stapel-eng"><h2 class="abschnitt-titel">' + h(m.titel) + '</h2><p class="klein">' + h(m.ziel) + "</p></div></div>" +
+      if (m.teil !== teilDavor) {
+        var t = I.teile.filter(function (x) { return x.id === m.teil; })[0];
+        teilDavor = m.teil;
+        out += '<header class="teil-kopf" id="t-' + t.id + '"><h2 class="titel-3">' + h(t.titel) + '</h2><p class="klein">' + h(t.text) + "</p></header>";
+      }
+      out += '<section class="modul" id="m-' + m.id + '"><div class="modul-kopf"><span class="etappe-nr" aria-hidden="true">' + h(m.nr) + "</span>" +
+        '<div class="stapel-eng"><h3 class="abschnitt-titel">' + h(m.titel) + '</h3><p class="klein">' + h(m.ziel) + "</p></div></div>" +
         '<ol class="zeilen">';
       kartenVon(m.id).forEach(function (k, i) {
-        out += '<li><a class="zeile" href="#' + routeVon(k) + '"><span class="zeile-nr">' + m.nr + "." + (i + 1) + "</span>" +
+        out += '<li><a class="zeile" href="#' + routeVon(k) + '"><span class="zeile-nr">' + h(m.nr) + "." + (i + 1) + "</span>" +
           '<span class="zeile-titel">' + h(k.titel) + "</span>" + statusChip(k.id) +
           '<span class="zeile-kern">' + h(k.kern) + "</span></a></li>";
       });
@@ -265,7 +282,7 @@
     var pos = reihe.indexOf(k);
     var gesamt = I.karten.indexOf(k);
     var davor = I.karten[gesamt - 1], danach = I.karten[gesamt + 1];
-    var out = '<header class="karte-kopf"><p class="ueber"><a href="#modul-' + m.id + '">Etappe ' + m.nr + ": " + h(m.titel) + "</a>. Karte " + (pos + 1) + " von " + reihe.length + "</p>" +
+    var out = '<header class="karte-kopf"><p class="ueber"><a href="#modul-' + m.id + '">' + h(modulName(m)) + ": " + h(m.titel) + "</a>. Karte " + (pos + 1) + " von " + reihe.length + "</p>" +
       '<h1 class="titel-2" tabindex="-1">' + h(k.titel) + "</h1>" +
       '<p class="kern">' + h(k.kern) + "</p></header>";
     out += '<div class="felder">' +
@@ -319,6 +336,7 @@
     var ids;
     if (modus === "faellig") ids = faelligeIds();
     else if (modus === "krisen") ids = I.krisen.map(function (k) { return k.id; });
+    else if (modus.indexOf("teil-") === 0) ids = kartenVonTeil(modus.slice(5)).map(function (k) { return k.id; });
     else ids = alle.map(function (k) { return k.id; });
     ids = mische(ids);
     ids.forEach(function (id) { delete zustand.antworten[id]; });
@@ -357,6 +375,9 @@
     out += '<div class="aktionen">';
     if (faellig) out += '<button type="button" class="knopf" data-akt="training" data-modus="faellig"><span class="z">' + faellig + "</span> fällige " + (faellig === 1 ? "Frage" : "Fragen") + " wiederholen</button>";
     out += '<button type="button" class="knopf' + (faellig ? " zweit" : "") + '" data-akt="training" data-modus="alle">Alle ' + alle.length + " Fragen mischen</button>";
+    I.teile.forEach(function (t) {
+      out += '<button type="button" class="knopf zweit" data-akt="training" data-modus="teil-' + t.id + '">' + h(t.titel) + ": " + kartenVonTeil(t.id).length + " Fragen</button>";
+    });
     out += '<button type="button" class="knopf zweit" data-akt="training" data-modus="krisen">' + I.krisen.length + " Krisenfragen</button>";
     out += "</div>";
     if (!faellig) {
@@ -433,7 +454,7 @@
       '<p class="lead">' + ids.length + " Quellen. " + neu + " davon stammen aus den Jahren 2024 bis 2026. Jede Karte nennt ihre Quelle und ihren Prüfstatus.</p></header>";
     out += '<ul class="zahlenreihe"><li><b>' + pz.text + "</b><span>Karten am Originaltext geprüft</span></li><li><b>" + pz.abstract + "</b><span>Karten am Abstract geprüft</span></li><li><b>" + pz.offen + "</b><span>Karten mit offener Prüfung</span></li></ul>";
     out += '<section class="felder">' +
-      '<section class="feld"><h2>Auswahl</h2><div class="stapel"><p>Vorrang haben Leitlinien und Konsensuspapiere der Fachgesellschaften, danach randomisierte Studien und Metaanalysen. Pro Thema zählt die jüngste gültige Fassung. Ältere Quellen stehen dort, wo keine neuere Fassung vorliegt, zum Beispiel NICE CG65 zur Wärme.</p>' +
+      '<section class="feld"><h2>Auswahl</h2><div class="stapel"><p>Vorrang haben Leitlinien und Konsensuspapiere der Fachgesellschaften, danach randomisierte Studien und Metaanalysen. Pro Thema zählt die jüngste gültige Fassung. Ältere Quellen stehen dort, wo keine neuere Fassung vorliegt, zum Beispiel NICE CG65 zur Wärme, die vierte Auflage der Leitlinie der Brain Trauma Foundation oder der Konsensus zur Sectio von 2018.</p>' +
       "<p>Pharmakologie und Physiologie stützen sich auf Miller's Anesthesia, 10. Auflage, und auf die Fachinformation.</p></div></section>" +
       '<section class="feld"><h2>Prüfstatus</h2><div><ul class="legende">' +
       ["text", "abstract", "offen"].map(function (p) { return '<li class="pruef" style="margin:0"><span class="chip p-' + p + '">' + PRUEF[p].kurz + "</span><span>" + PRUEF[p].lang + "</span></li>"; }).join("") +
@@ -467,6 +488,8 @@
       html = ansichtKrise(nachId[route.slice(6)]); navId = "krisen";
     } else if (route.indexOf("modul-") === 0 && modulNachId[route.slice(6)]) {
       html = ansichtKarten(); navId = "karten"; ziel = "m-" + route.slice(6);
+    } else if (route.indexOf("teil-") === 0 && I.teile.some(function (t) { return t.id === route.slice(5); })) {
+      html = ansichtKarten(); navId = "karten"; ziel = "t-" + route.slice(5);
     } else if (route === "karten") { html = ansichtKarten(); }
     else if (route === "training") { html = ansichtTraining(); }
     else if (route === "krisen") { html = ansichtKrisen(); }

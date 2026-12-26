@@ -176,7 +176,7 @@ h1, h2, h3 { text-wrap: balance; }
 
 /* ---------- Etappen und Listen ---------- */
 .weg { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3rem; border-bottom: 1px solid var(--linie); }
-.etappe { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); gap: 0.2rem 0.6rem; padding: 0.95rem 0.4rem 1rem 0; border-top: 1px solid var(--linie); color: inherit; text-decoration: none; height: 100%; align-content: start; }
+.etappe { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr); gap: 0.2rem 0.6rem; padding: 0.95rem 0.4rem 1rem 0; border-top: 1px solid var(--linie); color: inherit; text-decoration: none; height: 100%; align-content: start; }
 .etappe:hover { background: var(--blatt); }
 .etappe:hover .etappe-titel { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
 .etappe-nr { font-family: var(--f-display); font-stretch: 66%; font-weight: 800; font-size: 2.3rem; line-height: 0.95; color: var(--warn); grid-row: span 3; }
@@ -194,9 +194,14 @@ h1, h2, h3 { text-wrap: balance; }
 .zahlenreihe span { font-size: var(--s0); color: var(--tinte-2); }
 
 .modul { display: flex; flex-direction: column; gap: 0.8rem; scroll-margin-top: 1rem; }
-.modul-kopf { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); gap: 0 0.6rem; align-items: start; }
+.modul-kopf { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr); gap: 0 0.6rem; align-items: start; }
+.teil-kopf { display: flex; flex-direction: column; gap: 0.25rem; padding-top: 1.1rem; border-top: 2px solid var(--tinte); scroll-margin-top: 1rem; }
+.titel-3 { font-family: var(--f-display); font-stretch: 70%; font-weight: 800; font-size: clamp(1.5rem, 4vw, 2.1rem); line-height: 1.05; text-transform: uppercase; letter-spacing: 0.01em; }
+.sprung { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; font-size: var(--s0); }
+.sprung a { color: inherit; text-underline-offset: 0.18em; }
+.sprung span { font-family: var(--f-zahl); color: var(--tinte-2); }
 .zeilen { list-style: none; border-bottom: 1px solid var(--linie); }
-.zeile { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr) auto; gap: 0.15rem 0.6rem; align-items: baseline; padding: 0.7rem 0.4rem 0.75rem 0; border-top: 1px solid var(--linie); color: inherit; text-decoration: none; }
+.zeile { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr) auto; gap: 0.15rem 0.6rem; align-items: baseline; padding: 0.7rem 0.4rem 0.75rem 0; border-top: 1px solid var(--linie); color: inherit; text-decoration: none; }
 .zeile:hover { background: var(--blatt); }
 .zeile:hover .zeile-titel { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
 .zeile-nr { font-family: var(--f-zahl); font-size: var(--s-1); color: var(--tinte-2); }

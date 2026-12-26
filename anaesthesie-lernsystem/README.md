@@ -4,7 +4,9 @@ Lernsystem für Anästhesiologie als statische Web-App. Kein Build-Schritt, kein
 
 ## Aufbau
 
-- 30 Lernkarten in 6 Etappen entlang des Patientenwegs
+- Grundkurs: 30 Lernkarten in 6 Etappen entlang des Patientenwegs
+- Vertiefung Pharmakologie: 10 Karten in 2 Modulen (Prinzipien, Dosieren)
+- Spezielle Anästhesie: 20 Karten in 5 Modulen (Herz, Neuro, Geburtshilfe, Schockraum, Polytrauma)
 - 6 Krisenkarten
 - Medikamententabelle mit Suche und Gruppenfilter
 - Quiz mit Wiederholung in Abständen (5 Fächer: 1, 3, 7, 14, 30 Tage)
@@ -17,9 +19,12 @@ Lernsystem für Anästhesiologie als statische Web-App. Kein Build-Schritt, kein
 | `index.html` | Seitengerüst |
 | `stil.css` | Gestaltung, heller und dunkler Modus |
 | `app.js` | Logik: Ansichten, Quiz, Lernstand |
-| `inhalte.js` | Alle Fachinhalte und Quellen |
+| `inhalte.js` | Grundkurs, Krisenkarten, Medikamente, Quellen |
+| `inhalte-vertiefung.js` | Vertiefung Pharmakologie und spezielle Anästhesie |
 
-Wer Inhalte pflegt, ändert allein `inhalte.js`.
+Wer Inhalte pflegt, ändert allein die beiden Inhaltsdateien. Jedes Modul gehört über das Feld
+`teil` zu einem Teil: `grund`, `pharma` oder `spezial`. Karten-IDs bleiben stabil, weil der
+Lernstand an ihnen hängt.
 
 ## Starten
 
